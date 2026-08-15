@@ -1,0 +1,26 @@
+# Databricks App Configuration for Weather MCP Server
+
+command:
+  - python
+  - weather_mcp_server.py
+
+env:
+  # MCP server configuration
+  - name: MCP_SERVER_NAME
+    value: "Weather Data Provider"
+  
+  # Logging configuration
+  - name: LOG_LEVEL
+    value: "INFO"
+  
+  # Lakebase (Postgres) connection secrets for trace logging
+  - name: LAKEBASE_SECRET_SCOPE
+    value: "database"
+  
+  - name: LAKEBASE_SECRET_KEY
+    value: "lakebase-url"
+
+resources:
+  # Resource requirements for the app
+  cpu: "1"
+  memory: "2Gi"

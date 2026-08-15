@@ -1,0 +1,14 @@
+# Weather MCP Server Dependencies
+
+# FastMCP - Model Context Protocol server framework
+fastmcp>=0.2.0
+
+# HTTP client for Open-Meteo API
+requests>=2.31.0
+
+# Databricks SDK for integration
+databricks-sdk>=0.38.0
+
+# Lakebase (Postgres) dependencies for trace logging
+psycopg2-binary>=2.9.9
+sqlalchemy>=2.0.0
