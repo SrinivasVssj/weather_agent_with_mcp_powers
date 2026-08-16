@@ -13,6 +13,7 @@ Tools:
 
 import json
 import logging
+import os
 import time
 import uuid
 from contextvars import ContextVar
@@ -434,9 +435,15 @@ def get_session_traces(session_id: str = None, limit: int = 100) -> dict:
 
 
 if __name__ == "__main__":
-    # Add middleware to capture request context
-    mcp.app.add_middleware(RequestContextMiddleware)
+    # Add middleware to capture request headers for end-user identity
+    # This must be done before mcp.run() is called
+    if hasattr(mcp, 'app') and mcp.app is not None:
+        mcp.app.add_middleware(RequestContextMiddleware)
     
-    # Run the MCP server
-    logger.info("Starting Weather MCP Server...")
-    mcp.run()
+    # Databricks Apps route external HTTP traffic to this port via app.yaml;
+    # Databricks automatically sets PORT env var for the app runtime.
+    # FastMCP/FastAPI/Uvicorn use this PORT for external HTTP traffic routing.
+    port = int(os.getenv("PORT", 8000))
+    
+    logger.info(f"Starting Weather MCP Server on 0.0.0.0:{port}...")
+    mcp.run(transport="http", host="0.0.0.0", port=port)
